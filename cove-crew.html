@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cove Crew — Bay Cove Human Services Monthly Giving</title>
+<meta name="description" content="Join the Cove Crew, Bay Cove's monthly giving community. Steady monthly support so the people we serve never have to wonder whether care will be there next month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..600&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep:#0b3a4a;          /* deep harbor */
+    --teal:#1a7f96;          /* bay cove turquoise */
+    --teal-bright:#2ba3bd;
+    --surf:#d6eef2;          /* pale surf */
+    --foam:#f4fafb;          /* near-white foam */
+    --sand:#f6f1e7;          /* warm shore */
+    --coral:#e8734a;         /* signal buoy accent */
+    --ink:#0c2530;
+    --ink-soft:#3f5a64;
+    --line:rgba(11,58,74,.14);
+    --shadow:0 18px 50px -22px rgba(11,58,74,.45);
+    --display:"Fraunces",Georgia,serif;
+    --body:"Sofia Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--ink);background:var(--foam);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.015em;font-weight:600}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,92vw);margin-inline:auto}
+  .eyebrow{font-family:var(--body);text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:700;color:var(--teal)}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--body);font-weight:700;font-size:1.02rem;
+    padding:.95rem 1.8rem;border-radius:100px;border:2px solid transparent;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,background .25s}
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 12px 26px -12px rgba(232,115,74,.85)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 34px -14px rgba(232,115,74,.9)}
+  .btn-ghost{background:transparent;color:var(--deep);border-color:var(--teal)}
+  .btn-ghost:hover{background:var(--teal);color:#fff;transform:translateY(-2px)}
+  .btn-light{background:#fff;color:var(--deep)}
+  .btn-light:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(244,250,251,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0}
+  .logo{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--deep)}
+  .logo svg{flex:none}
+  .nav-links{display:flex;align-items:center;gap:2rem}
+  .nav-links a{font-weight:600;font-size:.96rem;color:var(--ink-soft);transition:color .2s}
+  .nav-links a:hover{color:var(--teal)}
+  .nav .btn{padding:.6rem 1.3rem;font-size:.92rem}
+  .menu-toggle{display:none;background:none;border:0;cursor:pointer}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--deep) 0%,#0f4a5c 55%,var(--teal) 120%);color:#fff}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center;padding:5.5rem 0 6rem}
+  .hero-copy h1{font-size:clamp(2.5rem,5.2vw,4rem);font-weight:600}
+  .hero-copy h1 em{font-style:italic;color:var(--surf)}
+  .hero-copy p.sub{font-size:1.2rem;color:rgba(255,255,255,.86);margin:1.6rem 0 2.2rem;max-width:34ch}
+  .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+  .vsl{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);border:3px solid rgba(255,255,255,.14)}
+  .vsl img{width:100%;height:100%;object-fit:cover;display:block}
+  .vsl .hero-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .vsl .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,58,74,.05),rgba(11,58,74,.55))}
+  .vsl .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;color:#fff}
+  .vsl .play .disc{width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:transform .3s}
+  .vsl:hover .play .disc{transform:scale(1.08)}
+  .vsl .play .disc::after{content:"";border-left:20px solid var(--coral);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:5px}
+  .vsl .play span{font-weight:600;font-size:.92rem;letter-spacing:.02em;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+  .vsl-note{position:absolute;bottom:12px;left:12px;right:12px;font-size:.72rem;color:rgba(255,255,255,.7);text-align:center}
+  /* tide divider */
+  .tide{position:absolute;bottom:-1px;left:0;width:100%;line-height:0;z-index:1}
+  .tide svg{width:100%;height:70px;display:block}
+
+  /* section shell */
+  section{padding:5.5rem 0}
+  .section-head{max-width:60ch}
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem);margin-top:.7rem;color:var(--deep)}
+
+  /* pain */
+  .pain{background:var(--sand)}
+  .pain .section-head h2 em{font-style:italic;color:var(--teal)}
+  .pain-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:start;margin-top:2.4rem}
+  .pain-lead{font-size:1.24rem;color:var(--ink-soft)}
+  .pain-list{list-style:none;display:grid;gap:1rem}
+  .pain-list li{display:flex;gap:.9rem;padding:1.15rem 1.3rem;background:#fff;border-radius:14px;border:1px solid var(--line);font-weight:500;box-shadow:0 8px 24px -20px rgba(11,58,74,.5)}
+  .pain-list li::before{content:"";flex:none;width:10px;height:10px;margin-top:.55rem;border-radius:50%;background:var(--coral)}
+  .pain-turn{margin-top:2.2rem;font-family:var(--display);font-size:1.5rem;font-style:italic;color:var(--deep);max-width:46ch}
+
+  /* stats + why */
+  .why{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+  .why::before{content:"";position:absolute;inset:0;background:radial-gradient(1200px 400px at 80% -10%,rgba(43,163,189,.35),transparent 60%)}
+  .why .wrap{position:relative;z-index:2}
+  .why .eyebrow{color:var(--teal-bright)}
+  .why .section-head h2{color:#fff}
+  .why .bridge{font-size:1.18rem;color:rgba(255,255,255,.84);max-width:60ch;margin-top:1.2rem}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:3rem}
+  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:1.8rem 1.5rem;transition:transform .3s,background .3s}
+  .stat:hover{transform:translateY(-6px);background:rgba(255,255,255,.1)}
+  .stat .num{font-family:var(--display);font-size:2.7rem;font-weight:600;color:var(--surf);line-height:1}
+  .stat .lbl{margin-top:.6rem;font-size:.96rem;color:rgba(255,255,255,.8)}
+  .quote{margin-top:3rem;border-left:3px solid var(--coral);padding:.4rem 0 .4rem 1.6rem;max-width:60ch}
+  .quote p{font-family:var(--display);font-style:italic;font-size:1.35rem;color:#fff}
+  .quote cite{display:block;margin-top:.8rem;font-family:var(--body);font-style:normal;font-weight:600;color:var(--teal-bright);font-size:.95rem}
+  .quote .ph{font-size:.8rem;color:rgba(255,255,255,.55);margin-top:.7rem}
+
+  /* steps */
+  .steps .section-head{margin-bottom:2.8rem}
+  .step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+  .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:2.4rem 1.8rem 2rem;box-shadow:0 12px 30px -24px rgba(11,58,74,.5);transition:transform .3s,box-shadow .3s}
+  .step:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+  .step .mark{font-family:var(--display);font-size:1rem;font-weight:700;color:#fff;background:var(--teal);width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:1.3rem}
+  .step h3{font-size:1.35rem;color:var(--deep);margin-bottom:.6rem}
+  .step p{color:var(--ink-soft)}
+  .steps .cta-row{margin-top:2.8rem;text-align:center}
+
+  /* crew tiers */
+  .crew{background:linear-gradient(180deg,var(--surf),var(--foam))}
+  .tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:2.8rem}
+  .tier{background:#fff;border-radius:20px;padding:2.2rem;border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+  .tier:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .tier .top{height:5px;position:absolute;top:0;left:0;right:0;background:var(--teal)}
+  .tier.mid .top{background:var(--coral)}
+  .tier.hi .top{background:var(--deep)}
+  .tier .amt{font-family:var(--display);font-size:2.4rem;font-weight:600;color:var(--deep)}
+  .tier .amt span{font-family:var(--body);font-size:1rem;font-weight:600;color:var(--ink-soft)}
+  .tier .perk{margin-top:1rem;font-size:1.05rem;color:var(--ink)}
+  .tier .flag{display:inline-block;margin-top:1.3rem;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:var(--surf);padding:.35rem .8rem;border-radius:100px}
+  .tier.mid .flag{color:var(--coral);background:#fce4da}
+
+  /* donation band */
+  .give{background:var(--deep);color:#fff;text-align:center}
+  .give h2{font-size:clamp(1.9rem,3.6vw,2.8rem);color:#fff;max-width:20ch;margin:0 auto 1rem}
+  .give p.lead{color:rgba(255,255,255,.82);font-size:1.15rem;max-width:48ch;margin:0 auto 2.2rem}
+  .amount-row{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.8rem}
+  .amount{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);color:#fff;font-family:var(--body);font-weight:700;font-size:1.15rem;padding:.9rem 1.7rem;border-radius:14px;cursor:pointer;transition:all .2s}
+  .amount:hover,.amount.active{background:var(--coral);border-color:var(--coral);transform:translateY(-3px)}
+  .give .embed-note{font-size:.8rem;color:rgba(255,255,255,.5);margin-top:1.4rem}
+  .toggle{display:inline-flex;background:rgba(255,255,255,.1);border-radius:100px;padding:.3rem;margin-bottom:2rem}
+  .toggle button{border:0;background:transparent;color:rgba(255,255,255,.7);font-family:var(--body);font-weight:700;padding:.5rem 1.4rem;border-radius:100px;cursor:pointer;transition:all .2s}
+  .toggle button.on{background:#fff;color:var(--deep)}
+
+  /* faq */
+  .faq{background:var(--foam)}
+  .faq-grid{margin-top:2.6rem;display:grid;gap:.8rem;max-width:820px;margin-inline:auto}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:box-shadow .2s}
+  details[open]{box-shadow:0 14px 34px -24px rgba(11,58,74,.5)}
+  summary{cursor:pointer;list-style:none;padding:1.15rem 1.4rem;font-weight:600;font-size:1.05rem;color:var(--deep);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--display);font-size:1.5rem;color:var(--teal);transition:transform .25s;flex:none}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding:0 1.4rem 1.3rem;color:var(--ink-soft)}
+
+  /* newsletter */
+  .news{background:var(--teal);color:#fff;text-align:center}
+  .news h2{color:#fff;font-size:clamp(1.7rem,3vw,2.4rem);max-width:22ch;margin:0 auto .9rem}
+  .news p{color:rgba(255,255,255,.9);max-width:46ch;margin:0 auto 1.8rem}
+  .news-form{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;max-width:480px;margin:0 auto}
+  .news-form input{flex:1;min-width:220px;padding:.9rem 1.2rem;border-radius:100px;border:0;font-family:var(--body);font-size:1rem}
+  .news .unsub{margin-top:1rem;font-size:.82rem;color:rgba(255,255,255,.75)}
+
+  /* footer */
+  footer{background:var(--ink);color:rgba(255,255,255,.7);padding:3.5rem 0 2rem;font-size:.92rem}
+  .foot-top{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot-brand{max-width:34ch}
+  .foot-brand .logo{color:#fff;margin-bottom:.8rem}
+  .foot-brand p{color:rgba(255,255,255,.6)}
+  .foot-links{display:flex;gap:3rem;flex-wrap:wrap}
+  .foot-col h4{font-family:var(--body);font-size:.78rem;text-transform:uppercase;letter-spacing:.15em;color:var(--teal-bright);margin-bottom:.9rem}
+  .foot-col a{display:block;color:rgba(255,255,255,.7);margin-bottom:.5rem;transition:color .2s}
+  .foot-col a:hover{color:#fff}
+  .foot-bottom{padding-top:1.6rem;font-size:.8rem;color:rgba(255,255,255,.45);line-height:1.7}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:2.5rem;padding:4rem 0 5rem}
+    .vsl{max-width:380px}
+    .pain-grid{grid-template-columns:1fr;gap:2rem}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .step-grid,.tier-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none}
+    .menu-toggle{display:block}
+    section{padding:4rem 0}
+    .stats{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Bay Cove Human Services home">
+      <svg width="30" height="30" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#1a7f96"/>
+        <path d="M6 24c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <path d="M6 30c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4" stroke="#d6eef2" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      </svg>
+      Bay Cove
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#why">Why monthly</a>
+      <a href="#how">How it works</a>
+      <a href="#crew">The perks</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="#give">Join the Crew</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display==='flex'?'none':'flex'">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b3a4a" stroke-width="2.2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div class="hero-copy reveal">
+        <span class="eyebrow" style="color:var(--surf)">The Cove Crew · Monthly Giving</span>
+        <h1 style="margin-top:1rem">Recovery doesn't happen in a moment. It happens <em>month after month</em>, for as long as it takes.</h1>
+        <p class="sub">Join the Cove Crew so the people we serve never have to wonder whether support will still be there next month. Because of you, it will.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#give">Join the Crew</a>
+          <a class="btn btn-light" href="#how">See how it works</a>
+        </div>
+      </div>
+      <div class="vsl reveal" aria-label="Video placeholder">
+        <svg class="hero-art" viewBox="0 0 480 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a calm cove at dawn with a small boat on steady water">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0b3a4a"/><stop offset=".55" stop-color="#155f74"/><stop offset="1" stop-color="#1a7f96"/>
+            </linearGradient>
+            <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffd9b0"/><stop offset=".6" stop-color="#e8a06a"/><stop offset="1" stop-color="#e8734a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2ba3bd"/><stop offset="1" stop-color="#0e4f60"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="600" fill="url(#sky)"/>
+          <circle cx="300" cy="215" r="120" fill="url(#sun)"/>
+          <circle cx="300" cy="215" r="46" fill="#ffe3c2"/>
+          <!-- distant headlands forming the cove -->
+          <path d="M0,300 C70,270 130,285 180,300 L180,360 L0,360 Z" fill="#0b3a4a" opacity=".55"/>
+          <path d="M480,290 C420,265 360,282 300,300 L300,360 L480,360 Z" fill="#0b3a4a" opacity=".55"/>
+          <!-- water -->
+          <rect y="330" width="480" height="270" fill="url(#water)"/>
+          <!-- steady tide lines -->
+          <g stroke="#d6eef2" stroke-width="2.4" fill="none" opacity=".5" stroke-linecap="round">
+            <path d="M-10,375 C60,363 110,387 180,375 C250,363 300,387 370,375 C440,363 470,381 500,375"/>
+            <path d="M-10,415 C60,403 110,427 180,415 C250,403 300,427 370,415 C440,403 470,421 500,415" opacity=".7"/>
+            <path d="M-10,460 C60,448 110,472 180,460 C250,448 300,472 370,460 C440,448 470,466 500,460" opacity=".5"/>
+            <path d="M-10,510 C60,498 110,522 180,510 C250,498 300,522 370,510 C440,498 470,516 500,510" opacity=".35"/>
+          </g>
+          <!-- little boat, safe in the cove -->
+          <g transform="translate(210,430)">
+            <path d="M-42,0 L42,0 L30,26 L-30,26 Z" fill="#f6f1e7"/>
+            <rect x="-2" y="-52" width="4" height="52" fill="#0b3a4a"/>
+            <path d="M2,-50 L34,-8 L2,-8 Z" fill="#e8734a"/>
+            <path d="M-2,-44 L-30,-8 L-2,-8 Z" fill="#ffe3c2"/>
+          </g>
+          <!-- sun glint -->
+          <g fill="#ffe3c2" opacity=".55">
+            <rect x="292" y="352" width="16" height="4" rx="2"/>
+            <rect x="286" y="372" width="28" height="4" rx="2"/>
+            <rect x="290" y="392" width="20" height="4" rx="2"/>
+          </g>
+        </svg>
+        <div class="overlay"></div>
+        <div class="play">
+          <div class="disc" aria-hidden="true"></div>
+          <span>Watch: what steady support makes possible</span>
+        </div>
+        <div class="vsl-note">[ VSL placeholder — drop in your 60–90s program video ]</div>
+      </div>
+    </div>
+    <div class="tide" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,40 C240,75 480,10 720,35 C960,60 1200,15 1440,40 L1440,70 L0,70 Z" fill="#f6f1e7"/></svg>
+    </div>
+  </section>
+
+  <!-- PAIN -->
+  <section class="pain" id="why-monthly">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The problem</span>
+        <h2>A cove gives shelter in a storm. But shelter only works if it's <em>still there tomorrow</em>.</h2>
+      </div>
+      <div class="pain-grid">
+        <div class="reveal">
+          <p class="pain-lead">The hardest part of rebuilding a life isn't the first day. It's the hundredth. Housing, recovery, and stability aren't single events; they're a long series of tomorrows that all need to be covered.</p>
+          <p class="pain-turn">Monthly giving turns "we hope the support is there" into "the support is there."</p>
+        </div>
+        <ul class="pain-list reveal">
+          <li>One-time gifts are generous, but crises don't keep a calendar.</li>
+          <li>The people we serve need care that shows up every month, not just when giving spikes.</li>
+          <li>Without steady funding, programs plan in fear instead of planning ahead.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US + STATS -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why Bay Cove</span>
+        <h2>Fifty years of showing up, every single month.</h2>
+        <p class="bridge">Bay Cove helps our Massachusetts neighbors thrive through mental illness, developmental disabilities, homelessness, substance use disorders, and the challenges of aging. We've done it for more than 50 years, and monthly donors are what let us promise the people we serve that we'll still be here next month, and the month after that.</p>
+      </div>
+      <div class="stats">
+        <div class="stat reveal"><div class="num">25,000+</div><div class="lbl">adults, children, and families helped every year across Greater Boston and Southeastern Massachusetts</div></div>
+        <div class="stat reveal"><div class="num">175</div><div class="lbl">programs running across the region</div></div>
+        <div class="stat reveal"><div class="num">50+</div><div class="lbl">years of continuous service since 1974</div></div>
+        <div class="stat reveal"><div class="num">90¢</div><div class="lbl">of every dollar goes directly to services for our neighbors</div></div>
+      </div>
+      <blockquote class="quote reveal">
+        <p>“When Jayce was two, I found a non-judgmental partner who truly embraced our family. Bay Cove let me focus on what mattered most: helping my son thrive.”</p>
+        <cite>— Khat, Bay Cove Early Intervention family</cite>
+        <div class="ph">[ Testimonial placeholder — confirm quote &amp; permission from the 2025 Annual Report before publishing ]</div>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="steps" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>How your monthly gift becomes someone's stability.</h2>
+      </div>
+      <div class="step-grid">
+        <div class="step reveal">
+          <div class="mark">01</div>
+          <h3>You join the Crew</h3>
+          <p>Pick a monthly amount that fits your life. It's automatic, it's cancelable anytime, and it takes about two minutes to set up.</p>
+        </div>
+        <div class="step reveal">
+          <div class="mark">02</div>
+          <h3>Your gift funds the everyday</h3>
+          <p>Your dollars go where they're needed most, keeping housing, recovery, and support services running month to month instead of moment to moment. Ninety cents of every dollar reaches direct services.</p>
+        </div>
+        <div class="step reveal">
+          <div class="mark">03</div>
+          <h3>Someone gets to keep going</h3>
+          <p>A person in recovery keeps their footing. A family gets a steady partner. A neighbor stays housed. That's what your steady gift protects.</p>
+        </div>
+      </div>
+      <div class="cta-row reveal"><a class="btn btn-primary" href="#give">Become a monthly donor</a></div>
+    </div>
+  </section>
+
+  <!-- CREW TIERS -->
+  <section class="crew" id="crew">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The perks</span>
+        <h2>Join the Crew, reap the benefits.</h2>
+      </div>
+      <div class="tier-grid">
+        <div class="tier lo reveal">
+          <div class="top"></div>
+          <div class="amt">$19<span> / month</span></div>
+          <p class="perk">Represent with a “Cove Crew” cling-on sticker.</p>
+          <span class="flag">Crew member</span>
+        </div>
+        <div class="tier mid reveal">
+          <div class="top"></div>
+          <div class="amt">$35<span> / month</span></div>
+          <p class="perk">Keep your feet warm with branded <em>Crew</em> socks.</p>
+          <span class="flag">Most popular</span>
+        </div>
+        <div class="tier hi reveal">
+          <div class="top"></div>
+          <div class="amt">$75<span> / month</span></div>
+          <p class="perk">Level up your swag with a <em>Crew</em> neck sweatshirt too.</p>
+          <span class="flag">Full kit</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DONATION BAND -->
+  <section class="give" id="give">
+    <div class="wrap reveal">
+      <span class="eyebrow" style="color:var(--teal-bright)">Join today</span>
+      <h2 style="margin-top:.8rem">Pick your monthly amount.</h2>
+      <p class="lead">Give the people we serve one less thing to wonder about.</p>
+      <div class="toggle" role="group" aria-label="Gift frequency">
+        <button class="on" type="button">Monthly</button>
+        <button type="button">One-time</button>
+      </div>
+      <div class="amount-row">
+        <button class="amount" type="button">$19</button>
+        <button class="amount active" type="button">$35</button>
+        <button class="amount" type="button">$75</button>
+        <button class="amount" type="button">Other</button>
+      </div>
+      <div><a class="btn btn-primary" href="https://baycovehumanservices.org/donate">Complete my gift</a></div>
+      <p class="embed-note">[ Donation form embed goes here — monthly toggle ON by default, tiers matched to $19 / $35 / $75 / Other ]</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal" style="margin-inline:auto;text-align:center">
+        <span class="eyebrow">Good questions</span>
+        <h2>Before you join the Crew.</h2>
+      </div>
+      <div class="faq-grid">
+        <details class="reveal"><summary>What is the Cove Crew?</summary><p>It's Bay Cove's monthly giving community. Members give an automatic amount each month, which gives our programs the steady, predictable funding they need to support people over the long haul.</p></details>
+        <details class="reveal"><summary>Why monthly instead of a one-time gift?</summary><p>Recovery, housing, and stability take time. Monthly gifts let us plan ahead and keep services running consistently, instead of only when donations spike. One-time gifts are always welcome too.</p></details>
+        <details class="reveal"><summary>How much of my donation actually reaches people?</summary><p>90 cents of every dollar goes directly to services for our neighbors dealing with mental illness, developmental disabilities, homelessness, substance use disorders, and aging.</p></details>
+        <details class="reveal"><summary>Is my donation tax-deductible?</summary><p>Yes. Bay Cove Human Services, Inc. is a registered 501(c)(3) nonprofit. Contributions are tax-deductible as allowed by law. Our Tax ID is 04-2518575.</p></details>
+        <details class="reveal"><summary>Can I cancel or change my monthly gift?</summary><p>Anytime, no questions asked. You can increase, decrease, pause, or cancel your gift whenever you need to. Just reach out or use your donor account.</p></details>
+        <details class="reveal"><summary>What do I get as a Crew member?</summary><p>Depending on your tier: a Cove Crew sticker ($19/month), branded Crew socks ($35/month), or a Crew neck sweatshirt ($75/month). Mostly, you get the knowledge that you're keeping support steady for thousands of neighbors.</p></details>
+        <details class="reveal"><summary>Who does Bay Cove serve?</summary><p>More than 25,000 adults, children, and families each year across Greater Boston and Southeastern Massachusetts, through 175 programs.</p></details>
+        <details class="reveal"><summary>How long has Bay Cove been around?</summary><p>Since 1974. What began as a single alcohol detox program has grown into 175 programs over more than 50 years.</p></details>
+        <details class="reveal"><summary>Will I see the impact of my giving?</summary><p>Yes. Crew members receive stories and updates from the programs and people your gifts support, so you can see what your steadiness makes possible.</p></details>
+        <details class="reveal"><summary>Can I give in another way, or volunteer?</summary><p>Absolutely. You can make a one-time gift, volunteer, or get involved through programs like Cookin' With CASPAR. Reach out and we'll help you find the right fit.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="news">
+    <div class="wrap reveal">
+      <span class="eyebrow" style="color:#fff">Stay connected</span>
+      <h2 style="margin-top:.7rem">Not ready to join the Crew yet? Stay close to the work.</h2>
+      <p>Get real stories from the people and programs your support makes possible, plus updates on how Bay Cove is showing up across Greater Boston. No noise, just the human side of the mission.</p>
+      <div class="news-form">
+        <input type="email" placeholder="Your email address" aria-label="Email address">
+        <button class="btn btn-light" type="button">Keep me in the loop</button>
+      </div>
+      <p class="unsub">Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" fill="#1a7f96"/>
+            <path d="M6 24c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <path d="M6 30c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4" stroke="#d6eef2" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          </svg>
+          Bay Cove Human Services
+        </div>
+        <p>Helping more than 25,000 Massachusetts neighbors thrive through life's major challenges since 1974.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Get involved</h4>
+          <a href="https://baycovehumanservices.org/donate">Donate</a>
+          <a href="#give">Join the Cove Crew</a>
+          <a href="https://baycovehumanservices.org/cookin-with-caspar">Volunteer</a>
+        </div>
+        <div class="foot-col">
+          <h4>About</h4>
+          <a href="https://baycovehumanservices.org/about">About us</a>
+          <a href="https://baycovehumanservices.org/mission-values">Mission &amp; Values</a>
+          <a href="https://baycovehumanservices.org/bay-cove-human-services-2025-annual-report">2025 Impact Report</a>
+        </div>
+        <div class="foot-col">
+          <h4>Connect</h4>
+          <a href="https://www.facebook.com/baycovehumanservicesinc">Facebook</a>
+          <a href="https://www.instagram.com/baycovehumanservices/">Instagram</a>
+          <a href="https://www.linkedin.com/company/bay-cove-human-services/">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      Bay Cove Human Services, Inc. is a 501(c)(3) nonprofit organization. Contributions and donations are tax-deductible as allowed by law. Tax ID #: 04-2518575.<br>
+      66 Canal Street, Boston, MA 02114 · 617-371-3000 · info@baycove.org · © Bay Cove Human Services, Inc. 2018–2026
+    </div>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // amount selector
+  document.querySelectorAll('.amount').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.amount').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+  // frequency toggle
+  document.querySelectorAll('.toggle button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.toggle button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+    });
+  });
+</script>
+</body>
+</html>
